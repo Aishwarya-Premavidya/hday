@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Hug Day 🫂</title>
+
+<!-- Handwritten font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    height: 100vh;
+    background: url('hug-bg.jpg') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Pacifico', cursive;
+    overflow: hidden;
+}
+
+/* Blur overlay */
+.blur {
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(6px);
+    background: rgba(255,255,255,0.25);
+}
+
+/* Main container */
+.container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 90%;
+    padding: 20px;
+}
+
+/* Text */
+.text {
+    font-size: 26px;
+    color: #e91e63;
+    min-height: 110px;
+    white-space: pre-line;
+}
+
+/* Button */
+button {
+    margin-top: 25px;
+    padding: 12px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: #e91e63;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+/* Pages */
+.page {
+    display: none;
+}
+.page.active {
+    display: block;
+}
+
+/* Hug animation */
+.hug {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    margin: auto;
+}
+
+/* Center circle */
+.hug-circle {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    box-shadow: 0 0 30px rgba(233,30,99,0.4);
+}
+
+/* Arms */
+.arm {
+    position: absolute;
+    top: 100px;
+    width: 120px;
+    height: 40px;
+    background: #ffb6c1;
+    border-radius: 40px;
+}
+
+/* Left arm */
+.left-arm {
+    left: -50px;
+    transform-origin: right center;
+    animation: leftHug 2.5s ease-in-out infinite;
+}
+
+/* Right arm */
+.right-arm {
+    right: -50px;
+    transform-origin: left center;
+    animation: rightHug 2.5s ease-in-out infinite;
+}
+
+/* Arm animations */
+@keyframes leftHug {
+    0% { transform: rotate(0deg) translateX(0); }
+    50% { transform: rotate(30deg) translateX(45px); }
+    100% { transform: rotate(0deg) translateX(0); }
+}
+
+@keyframes rightHug {
+    0% { transform: rotate(0deg) translateX(0); }
+    50% { transform: rotate(-30deg) translateX(-45px); }
+    100% { transform: rotate(0deg) translateX(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="blur"></div>
+
+<div class="container">
+
+    <!-- PAGE 1 -->
+    <div class="page active" id="page1">
+        <div class="text" id="text1"></div>
+        <button onclick="nextPage()">I’m ready 🤍</button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="page2">
+        <div class="hug">
+            <div class="arm left-arm"></div>
+            <div class="arm right-arm"></div>
+            <div class="hug-circle">🫂</div>
+        </div>
+        <div class="text" style="margin-top:20px;">
+            This is my hug…  
+            Soft. Safe. Real 🫂
+        </div>
+        <button onclick="nextPage()">Continue</button>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page" id="page3">
+        <div class="text" id="text3"></div>
+    </div>
+
+</div>
+
+<script>
+/* Typing effect */
+function typeText(el, text, speed = 45) {
+    let i = 0;
+    el.innerHTML = "";
+    const timer = setInterval(() => {
+        el.innerHTML += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(timer);
+    }, speed);
+}
+
+/* Page 1 typing */
+typeText(
+    document.getElementById("text1"),
+    "Close your eyes for a second…\nImagine I’m standing right in front of you 🤍"
+);
+
+/* Page navigation */
+let page = 1;
+function nextPage() {
+    document.getElementById(`page${page}`).classList.remove("active");
+    page++;
+    document.getElementById(`page${page}`).classList.add("active");
+
+    if (page === 3) {
+        typeText(
+            document.getElementById("text3"),
+            "Whenever you feel tired, lost, or lonely…\nremember this hug is always waiting for you.\n\nHappy Hug Day, my safe place ❤️"
+        );
+    }
+}
+</script>
+
+</body>
+</html>
